@@ -1,0 +1,157 @@
+@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<style>
+    body {
+        background-image: url('https://static.vecteezy.com/system/resources/thumbnails/014/918/778/small_2x/vintage-japanese-peach-blossom-background-free-vector.jpg');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        font-family: 'Segoe UI', sans-serif;
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .register-wrapper {
+        background-color: rgba(255, 255, 255, 0.95);
+        display: flex;
+        gap: 30px;
+        padding: 40px;
+        border-radius: 15px;
+        max-width: 1000px;
+        width: 100%;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .register-form,
+    .map-container {
+        flex: 1;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #333;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #222;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"],
+    input[readonly] {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 16px;
+    }
+
+    #map {
+        width: 100%;
+        height: 350px;
+        border: 2px solid #ccc;
+        border-radius: 6px;
+        margin-top: 10px;
+    }
+
+    button[type="submit"] {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        width: 100%;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    button[type="submit"]:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+<div class="register-wrapper">
+    <div class="register-form">
+        <h2>Register</h2>
+
+        <form method="post">
+            <div class="form-group">
+                <label>Username</label>
+                <input asp-for="Input.Username" type="text" />
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input asp-for="Input.Email" type="email" />
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input asp-for="Input.Password" type="password" />
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input asp-for="Input.PhoneNumber" type="tel" />
+            </div>
+
+            <div class="form-group">
+                <label>Selected Location</label>
+                <input asp-for="Input.Location" readonly />
+            </div>
+
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+    <div class="map-container">
+        <label style="font-weight: 600;">Select Location on Map</label>
+        <div id="map"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        const map = L.map('map').setView([12.9716, 77.5946], 13); // Default to Bengaluru
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        let marker;
+
+        map.on('click', function (e) {
+            const lat = e.latlng.lat.toFixed(6);
+            const lng = e.latlng.lng.toFixed(6);
+            const location = `${lat},${lng}`;
+            document.getElementById("Input_Location").value = location;
+
+            if (marker) {
+                map.removeLayer(marker);
+            }
+
+            marker = L.marker([lat, lng]).addTo(map);
+        });
+    </script>
+}

@@ -1,0 +1,118 @@
+@page
+@model DisasterMgmtSystem.Pages.ReportDisasterModel
+@{
+    ViewData["Title"] = "Report Disaster";
+    Layout = "_Layout";
+}
+
+<style>
+    body {
+        background-image: url('/images/disaster-bg.jpg'); /* 🔁 Add your image in wwwroot/images */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .report-container {
+        background-color: rgba(255, 255, 255, 0.95);
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+        text-align: center;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 25px;
+    }
+
+    .form-group label {
+        font-weight: 500;
+    }
+
+    .btn-primary {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    .alert-info {
+        text-align: center;
+    }
+
+    #map {
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        margin-top: 10px;
+    }
+</style>
+
+<div class="report-container">
+    <h2>Report a Disaster</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        <div class="form-group mb-3">
+            <label asp-for="Input.Title">Title:</label>
+            <input asp-for="Input.Title" class="form-control" />
+            <span asp-validation-for="Input.Title" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Input.Description">Description:</label>
+            <textarea asp-for="Input.Description" class="form-control"></textarea>
+            <span asp-validation-for="Input.Description" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Location (click on map):</label>
+            <div id="map" style="height: 300px;"></div>
+            <input type="hidden" name="Input.Location" id="locationInput" />
+        </div>
+        <input type="hidden" id="LocationName" name="Disaster.LocationName" />
+
+        <div class="form-group mb-3">
+            <label asp-for="ImageFile">Image:</label>
+            <input asp-for="ImageFile" type="file" class="form-control" />
+            <span asp-validation-for="ImageFile" class="text-danger"></span>
+        </div>
+
+        <div class="mt-3">
+            <button type="submit" class="btn btn-primary">Report Disaster</button>
+        </div>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="alert alert-info mt-3">@Model.Message</div>
+    }
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        const map = L.map('map').setView([12.9716, 77.5946], 10); // Bengaluru as default
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18
+        }).addTo(map);
+
+        let marker;
+
+        map.on('click', function (e) {
+            const latlng = e.latlng;
+            document.getElementById('locationInput').value = latlng.lat + "," + latlng.lng;
+
+            if (marker) {
+                marker.setLatLng(latlng);
+            } else {
+                marker = L.marker(latlng).addTo(map);
+            }
+        });
+    </script>
+}

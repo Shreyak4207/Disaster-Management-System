@@ -1,0 +1,29 @@
+@page
+@model SendAlertModel
+@{
+    ViewData["Title"] = "Send Alert";
+}
+
+<h2>Send Alert</h2>
+
+<form method="post">
+    <div>
+        <label asp-for="Recipient">Recipient Email / Phone</label><br />
+        <input asp-for="Recipient" class="form-control" />
+        <span asp-validation-for="Recipient" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="MessageText">Message</label><br />
+        <textarea asp-for="MessageText" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="MessageText" class="text-danger"></span>
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Send</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.SentMessage))
+{
+    <p style="color: green">@Model.SentMessage</p>
+}

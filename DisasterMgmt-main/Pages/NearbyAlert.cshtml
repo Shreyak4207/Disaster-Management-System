@@ -1,0 +1,31 @@
+@page
+@model NearbyAlertsModel
+@{
+    ViewData["Title"] = "Nearby Disaster Alerts";
+}
+
+<h2>Nearby Disaster Alerts</h2>
+
+<form method="post">
+    <label>Enter Your Area</label>
+    <input asp-for="SearchArea" />
+    <button type="submit">Search</button>
+</form>
+
+@if (Model.Alerts != null && Model.Alerts.Any())
+{
+    <ul>
+        @foreach (var disaster in Model.Alerts)
+        {
+            <li>
+                <strong>@disaster.Type</strong> in <strong>@disaster.Location</strong> - @disaster.Description
+                <br />Reported on: @disaster.ReportedAt.ToString("dd-MM-yyyy")
+                <br />Status: @disaster.Status
+            </li>
+        }
+    </ul>
+}
+else if (Model.Alerts != null)
+{
+    <p>No disasters found in this area.</p>
+}
